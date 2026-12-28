@@ -1,0 +1,4 @@
+/notes-server
+/certs/
+/health.json
+.env
