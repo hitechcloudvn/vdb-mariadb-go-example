@@ -53,7 +53,7 @@ func DriverConfig(cfg config.Config) *mysql.Config {
 	dc.WriteTimeout = cfg.QueryTimeout + 5*time.Second
 	dc.ParseTime = true
 	dc.Loc = time.UTC
-	dc.Params = map[string]string{"charset": "utf8mb4"}
+	dc.Collation = "utf8mb4_general_ci" // utf8mb4 connection; tables keep their own collation
 	return dc
 }
 
