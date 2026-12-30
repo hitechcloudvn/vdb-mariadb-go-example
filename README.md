@@ -1,12 +1,22 @@
-> **English** | [Tiếng Việt](README.vi.md)
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="Go notes API on vDB MariaDB: Standard library plus one MySQL driver: verified TLS, timeouts, migrations and clean shutdown"></p>
 
-# vdb-mariadb-go-example
+# Go notes API on vDB MariaDB
 
-[![CI](https://github.com/hitechcloudvn/vdb-mariadb-go-example/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/vdb-mariadb-go-example/actions/workflows/ci.yml)
+**English** · [Tiếng Việt](README.vi.md)
 
-A small Go notes API on [vDB MariaDB](https://hitechcloud.vn/en/vdb-mariadb/) using only the
-standard library (`net/http`, `database/sql`) and
-[go-sql-driver/mysql](https://github.com/go-sql-driver/mysql):
+A small HTTP service for Go developers who connect to HiTechCloud vDB MariaDB. It uses only `net/http`, `database/sql` and [go-sql-driver/mysql](https://github.com/go-sql-driver/mysql), so the database code is easy to read and copy. It shows TLS registration, query timeouts, pool limits, embedded migrations and graceful shutdown. Needs Go 1.25 or later, and Docker for the local database.
+
+> Independent project by HiTechCloud. Not an official product of, and not endorsed by, the MariaDB Foundation or MariaDB plc. MariaDB is a trademark of MariaDB plc / MariaDB Foundation.
+
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/vdb-mariadb-go-example-en.pptx), [PDF](docs/presentation/vdb-mariadb-go-example-en.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="What to copy from this example: Verified TLS; Timeouts everywhere; Pool settings; Embedded migrations; Graceful shutdown; Vietnamese search"></p>
+
+## How it works
+
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="Load settings → Connect → Migrate → Serve → Stop"></p>
+
+## Database details
 
 * **TLS registration**: `mysql.RegisterTLSConfig` with a `tls.Config` that trusts only the vDB CA
   and checks the host name (`ServerName`).
@@ -16,13 +26,6 @@ standard library (`net/http`, `database/sql`) and
   can start together.
 * **Graceful shutdown** on SIGINT/SIGTERM: stop accepting, finish in-flight requests, close the pool.
 * `GET /health` with version, TLS protocol and pool stats; Vietnamese full-text search.
-
-> Independent project by HiTechCloud. Not an official product of, and not endorsed by, the MariaDB
-> Foundation or MariaDB plc. MariaDB is a trademark of MariaDB plc / MariaDB Foundation.
-
-CI runs `gofmt`, `go vet`, `staticcheck` and unit tests, then integration tests (`-race`) and a
-start/probe/SIGTERM check of the server against **TLS-only MariaDB 10.11, 11.4 and 11.8** (the LTS
-versions vDB MariaDB offers).
 
 ## Quick start
 
@@ -84,6 +87,18 @@ these rules down.
 * [vdb-mariadb-workshop](https://github.com/hitechcloudvn/vdb-mariadb-workshop): hands-on labs
 * Official MariaDB AI tooling (MCP and agent plugins): [mariadb/ai-plugins](https://github.com/mariadb/ai-plugins)
 
+## CI
+
+[![CI](https://github.com/hitechcloudvn/vdb-mariadb-go-example/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/vdb-mariadb-go-example/actions/workflows/ci.yml)
+
+CI runs `gofmt`, `go vet`, `staticcheck` and unit tests, then integration tests (`-race`) and a
+start/probe/SIGTERM check of the server against **TLS-only MariaDB 10.11, 11.4 and 11.8** (the LTS
+versions vDB MariaDB offers).
+
 ## License
 
 [Apache-2.0](LICENSE) © 2026 HiTechCloud
+
+## Project documents
+
+[License](LICENSE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)

@@ -1,11 +1,22 @@
-> [English](README.md) | **Tiếng Việt**
+<p align="center"><img src="docs/presentation/images/banner-vi.png" alt="API ghi chú viết bằng Go trên vDB MariaDB: Chỉ thư viện chuẩn và một driver MySQL: TLS có kiểm tra, timeout, migration và tắt êm"></p>
 
-# vdb-mariadb-go-example
+# API ghi chú viết bằng Go trên vDB MariaDB
 
-[![CI](https://github.com/hitechcloudvn/vdb-mariadb-go-example/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/vdb-mariadb-go-example/actions/workflows/ci.yml)
+[English](README.md) · **Tiếng Việt**
 
-API ghi chú nhỏ viết bằng Go trên [vDB MariaDB](https://hitechcloud.vn/vdb-mariadb/), chỉ dùng thư viện
-chuẩn (`net/http`, `database/sql`) và [go-sql-driver/mysql](https://github.com/go-sql-driver/mysql):
+Một dịch vụ HTTP nhỏ cho lập trình viên Go kết nối tới HiTechCloud vDB MariaDB. Mã chỉ dùng `net/http`, `database/sql` và [go-sql-driver/mysql](https://github.com/go-sql-driver/mysql) nên phần làm việc với database dễ đọc và dễ chép lại. Ví dụ minh hoạ đăng ký TLS, timeout truy vấn, giới hạn pool, migration nhúng và tắt êm. Cần Go 1.25 trở lên, và Docker cho database cục bộ.
+
+> Dự án độc lập của HiTechCloud. Không phải sản phẩm chính thức của, và không được MariaDB Foundation hay MariaDB plc bảo trợ. MariaDB là nhãn hiệu của MariaDB plc / MariaDB Foundation.
+
+**Showcase**: [tính năng, luồng xử lý, thành phần](docs/presentation/SHOWCASE.vi.md) · **Bài giới thiệu**: [PowerPoint](docs/presentation/vdb-mariadb-go-example-vi.pptx), [PDF](docs/presentation/vdb-mariadb-go-example-vi.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-vi.png" alt="Nên chép lại những gì: TLS có kiểm tra; Timeout ở mọi nơi; Cấu hình pool; Migration nhúng; Tắt êm; Tìm kiếm tiếng Việt"></p>
+
+## Cách hoạt động
+
+<p align="center"><img src="docs/presentation/images/flow-vi.png" alt="Đọc cấu hình → Kết nối → Migration → Phục vụ → Dừng"></p>
+
+## Chi tiết phần database
 
 * **Đăng ký TLS**: `mysql.RegisterTLSConfig` với `tls.Config` chỉ tin CA của vDB và kiểm tra tên máy chủ
   (`ServerName`).
@@ -15,13 +26,6 @@ chuẩn (`net/http`, `database/sql`) và [go-sql-driver/mysql](https://github.co
   vẫn an toàn.
 * **Tắt êm** khi nhận SIGINT/SIGTERM: ngừng nhận request, xử lý xong request đang chạy, đóng pool.
 * `GET /health` trả phiên bản, giao thức TLS và thống kê pool; tìm kiếm toàn văn tiếng Việt.
-
-> Dự án độc lập của HiTechCloud. Không phải sản phẩm chính thức của, và không được MariaDB Foundation
-> hay MariaDB plc bảo trợ. MariaDB là nhãn hiệu của MariaDB plc / MariaDB Foundation.
-
-CI chạy `gofmt`, `go vet`, `staticcheck` và unit test, sau đó integration test (`-race`) và kiểm tra
-khởi động/thăm dò/SIGTERM của máy chủ trên **MariaDB 10.11, 11.4 và 11.8 chỉ nhận TLS** (các bản LTS
-vDB MariaDB cung cấp).
 
 ## Chạy nhanh
 
@@ -83,6 +87,18 @@ Muốn tìm hoàn toàn không dấu, dùng `utf8mb4_uca1400_ai_ci` cho cột đ
 * [vdb-mariadb-workshop](https://github.com/hitechcloudvn/vdb-mariadb-workshop): bài thực hành
 * Công cụ AI chính thức của MariaDB (MCP và plugin cho agent): [mariadb/ai-plugins](https://github.com/mariadb/ai-plugins)
 
+## CI
+
+[![CI](https://github.com/hitechcloudvn/vdb-mariadb-go-example/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/vdb-mariadb-go-example/actions/workflows/ci.yml)
+
+CI chạy `gofmt`, `go vet`, `staticcheck` và unit test, sau đó integration test (`-race`) và kiểm tra
+khởi động/thăm dò/SIGTERM của máy chủ trên **MariaDB 10.11, 11.4 và 11.8 chỉ nhận TLS** (các bản LTS
+vDB MariaDB cung cấp).
+
 ## Giấy phép
 
 [Apache-2.0](LICENSE) © 2026 HiTechCloud
+
+## Tài liệu dự án
+
+[Giấy phép](LICENSE) · [Chính sách bảo mật](SECURITY.md) · [Đóng góp](CONTRIBUTING.md) · [Quy tắc ứng xử](CODE_OF_CONDUCT.md) · [Hỗ trợ](SUPPORT.md) · [Nhật ký thay đổi](CHANGELOG.md)
